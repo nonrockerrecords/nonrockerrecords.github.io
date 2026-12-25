@@ -1,1260 +1,234 @@
-<!doctype html>
-<!-- deimos push test: 24 May 2026 -->
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-again="./dream.html?move">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>nonrocker / Turbolag — Electronic Press Kit</title>
-  <meta name="description" content="EPK for nonrocker (rebrand in progress: Turbolag). Soju, Kazoos, and Didgeridoos. Out now on Soju Nation." />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>nonrocker records</title>
+<meta name="description" content="A record label from Salt Lake City, in a building that is mostly stairs.">
+<meta name="theme-color" content="#0f0f25">
+<link rel="icon" href="icon.png" type="image/png">
+<meta property="og:image" content="https://www.nonrockerrecords.com/card.jpg">
+<meta property="og:url" content="https://www.nonrockerrecords.com/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Jersey;src:url(fonts/jersey.ttf);font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/BarlowCondensed_700Bold.ttf);font-weight:700;font-display:swap}
+:root{color-scheme:dark;--night:#0f0f25;--room:#181831;--wall:#2b1836;--slab:#4a2b3f;--paper:#ffe1b1;--text:#fff2db;--soft:#bcb5ea;--coral:#ff746f;--cyan:#66e2ef;--lime:#39ff14;--acid:#dfff00;--say:Jersey,monospace;--sign:Barlow,Impact,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--night)}
+body{margin:0;color:var(--text);font:24px/1.22 var(--say);overflow-x:clip;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+a{color:var(--cyan)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+h1,h2{font:700 clamp(46px,8vw,92px)/.88 var(--sign);margin:0;text-wrap:balance}
 
-  <script type="module" src="https://cdn.jsdelivr.net/npm/@spectrum-web-components/bundle@1.7.0/dist/elements.js"></script>
-  <script type="module" src="https://cdn.jsdelivr.net/npm/@spectrum-web-components/styles@1.7.0/all-medium-dark.css"></script>
+.roof{position:relative;min-height:100svh;overflow:hidden;background:#060414}
+.roof .sky{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.board{position:absolute;left:50%;top:9svh;translate:-50% 0;width:min(92vw,900px);text-align:center;padding:2svh 2vw 2.4svh;background:rgba(10,4,26,.72);border:4px solid #3a2450;box-shadow:0 0 60px rgba(255,0,204,.28)}
+.board h1{font-size:min(17vw,18svh,150px);line-height:.8;color:#fff;text-shadow:-.03em 0 0 #f0c,.03em 0 0 #00f0ff,0 0 .35em rgba(255,0,204,.7)}
+.board h1 i{display:inline-block;font-style:normal;color:var(--lime);rotate:-5deg;text-shadow:.05em .05em 0 #0a5c00}
+.board p{margin:1.6svh 0 0;font-size:clamp(22px,3.2vw,32px);line-height:1.05;color:var(--paper)}
+.crowd{position:absolute;left:0;right:0;bottom:0;height:min(43svh,34vw);display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+.crowd button{pointer-events:auto;background:none;border:0;padding:0;margin:0 -1.2vw;height:var(--h,78%);display:flex;align-items:flex-end;transform-origin:50% 100%}
+.crowd img{height:100%;width:auto;max-width:none;filter:drop-shadow(0 0 14px rgba(0,0,0,.7))}
+.crowd .glow{margin:0 -3vw}
+.paper{position:absolute;top:-4%;width:11px;height:7px;background:var(--c);left:var(--x);animation:fall var(--t) linear var(--d) infinite}
+@keyframes fall{to{transform:translate(var(--s),110svh) rotate(720deg) rotateX(900deg)}}
+@media(max-width:820px) and (max-aspect-ratio:1/1){.roof{--bar:96px;--tall:max(179vw,calc(100svh - var(--bar)));--w:calc(var(--tall)*.5581);--x:calc((100vw - var(--w))*.82);--y:max(12px - var(--tall)*.145,min(0px,100svh - var(--bar) - var(--tall)*.93));min-height:max(var(--tall) + var(--y),100svh);background:linear-gradient(#060414 70%,#0c0911)}
+.roof .sky{inset:auto;left:var(--x);top:var(--y);width:var(--w);height:var(--tall);max-width:none;object-fit:fill}
+.board{left:calc(var(--x) + var(--w)*.215);top:calc(var(--y) + var(--tall)*.145);translate:none;width:calc(var(--w)*.72);height:calc(var(--tall)*.275);padding:0;display:flex;flex-direction:column;justify-content:center;background:rgba(8,3,22,.62);border:0}
+.board h1{font-size:calc(var(--w)*.136)}.board p{margin-top:.5em;font-size:clamp(17px,calc(var(--w)*.05),24px)}
+.crowd{top:0;bottom:auto;height:calc(100svh - var(--bar))}.crowd button{margin:0}
+.crowd .big-only{position:absolute;bottom:calc(100svh - var(--bar) - var(--y) - var(--tall)*.725);height:calc(var(--tall)*.215);z-index:0}.crowd .big-only img{filter:brightness(.86) drop-shadow(0 0 10px rgba(0,0,0,.8))}
+.crowd [data-say=clive]{left:2vw}.crowd [data-say=matt]{left:23vw}.crowd [data-say=haven]{right:20vw}.crowd [data-say=mallory]{right:1vw}
+.crowd .glow{height:min(39svh,70vw);margin:0 -13vw -1px;z-index:2}.crowd [data-say=roadie]{height:min(24svh,44vw);z-index:3}.crowd [data-say=pedal]{height:min(19svh,34vw);z-index:3}}
+.crowd button:hover{animation:hop .4s}
+.hit{animation:chomp .42s}
+@keyframes hop{50%{transform:translateY(-4%)}}
+@keyframes chomp{20%{transform:scale(1.12,.84)}50%{transform:scale(.94,1.1)}75%{transform:scale(1.05,.95)}}
+.bubble{position:absolute;left:50%;bottom:min(41svh,32vw);translate:-50% 0;z-index:5;width:max-content;max-width:min(88vw,520px);padding:.4em .7em .5em;background:#0b0819;border:4px solid var(--text);font-size:clamp(26px,4vw,38px);line-height:1;text-align:center;opacity:0;transition:opacity .15s;pointer-events:none}
+.bubble.on{opacity:1}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Major+Mono+Display&family=Metal+Mania&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet" />
+.floor{position:relative;background:var(--wall);border-top:18px solid var(--slab)}
+.floor .room{height:clamp(250px,33vw,52svh);overflow:hidden;background:var(--night)}
+.floor .room img{width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 40%)}
+.in{display:grid;gap:18px 56px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);max-width:1120px;margin:0 auto;padding:34px max(22px,env(safe-area-inset-right)) 52px 22px}
+.in h2{color:var(--paper)}
+.in p{margin:10px 0 0;color:var(--soft);max-width:36ch}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li a{display:block;padding:12px 16px 14px;background:var(--room);border-bottom:4px solid #0a0c21;color:var(--text);text-decoration:none}
+li a:hover,li a:focus-visible{background:var(--coral);color:#100f28}
+li b{display:block;font:700 30px/1 var(--sign)}
+li span{display:block;margin-top:3px;font-size:22px;line-height:1.1;opacity:.85}
+.record{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;align-items:center;padding:14px;background:var(--room);border-bottom:4px solid #0a0c21}
+.record img{width:100%;height:auto}
+.record b{display:block;font:700 32px/.95 var(--sign);color:var(--text)}
+.record span{display:block;margin-top:8px;color:var(--soft)}
+@media(max-width:820px){.bubble{bottom:calc(min(40svh,74vw) + 72px)}.in{grid-template-columns:minmax(0,1fr)}.record{grid-template-columns:minmax(0,110px) minmax(0,1fr)}.floor .room{height:34svh}}
 
-  <style>
-    /* =====================================================================
-       CHAOS LAYER  (intentionally clashes with the calm S2 base underneath)
-       ===================================================================== */
+.base{position:relative;min-height:100svh;border-top:18px solid var(--slab);overflow:hidden;background:#0a0713}
+.base>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 40%}
+.base .end{position:absolute;left:0;right:0;bottom:0;padding:16svh 22px max(5svh,env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,rgba(4,2,10,.94) 46%)}
+.base h2{font-size:clamp(40px,7vw,76px);color:var(--lime)}
+.base p{margin:10px auto 0;max-width:34ch;color:var(--text);font-size:clamp(24px,3vw,32px);line-height:1.08;min-height:2.2em}
+.base button{margin:14px 6px 0;min-height:48px;padding:6px 20px 9px;border:0;background:var(--coral);color:#100f28;border-bottom:4px solid #a6375a}
+.base .up{background:#35345d;color:var(--text);border-color:#0a0c21}
 
-    :root {
-      --chaos-pink: #ff00cc;
-      --chaos-green: #39ff14;
-      --chaos-cyan: #00f0ff;
-      --chaos-violet: #7a00ff;
-      --chaos-black: #0a0010;
-      --chaos-amber: #ffb800;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--chaos-black);
-      color: #f4eaff;
-      font-family: 'VT323', monospace;
-      overflow-x: hidden;
-    }
-
-    /* CRT scanlines across the entire page */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(0,0,0,0) 0px,
-        rgba(0,0,0,0) 2px,
-        rgba(0,0,0,0.18) 3px,
-        rgba(0,0,0,0) 4px
-      );
-      z-index: 9990;
-      mix-blend-mode: multiply;
-    }
-
-    /* Diagonal vaporwave grid behind everything */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse at 20% 10%, rgba(255,0,204,0.15), transparent 60%),
-        radial-gradient(ellipse at 80% 90%, rgba(57,255,20,0.10), transparent 60%),
-        radial-gradient(ellipse at 50% 50%, rgba(122,0,255,0.10), transparent 70%);
-      z-index: -1;
-    }
-
-    /* Top marquee ticker */
-    .ticker {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: var(--chaos-pink);
-      color: #000;
-      border-bottom: 2px solid #000;
-      font-family: 'Press Start 2P', monospace;
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      padding: 6px 0;
-      overflow: hidden;
-      white-space: nowrap;
-    }
-    .ticker__track {
-      display: inline-block;
-      padding-left: 100%;
-      animation: ticker 28s linear infinite;
-    }
-    @keyframes ticker {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-100%); }
-    }
-
-    /* Section frame */
-    section {
-      position: relative;
-      padding: clamp(48px, 8vw, 96px) clamp(16px, 5vw, 64px);
-      max-width: 1240px;
-      margin: 0 auto;
-    }
-    section + section {
-      border-top: 1px dashed rgba(255, 0, 204, 0.35);
-    }
-
-    /* Generic display heading */
-    .display {
-      font-family: 'Metal Mania', 'Bungee', cursive;
-      letter-spacing: 0.02em;
-      line-height: 0.95;
-      text-shadow:
-        2px 0 var(--chaos-pink),
-        -2px 0 var(--chaos-cyan),
-        0 0 18px rgba(255,0,204,0.6);
-    }
-    .display--xl  { font-size: clamp(56px, 14vw, 180px); }
-    .display--lg  { font-size: clamp(40px, 7vw, 88px); }
-    .display--md  { font-size: clamp(28px, 4vw, 48px); }
-
-    .mono {
-      font-family: 'VT323', 'Major Mono Display', monospace;
-      letter-spacing: 0.04em;
-    }
-    .pixel {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 11px;
-      letter-spacing: 0.08em;
-    }
-
-    /* =====================================================================
-       HERO
-       ===================================================================== */
-    .hero {
-      min-height: 92vh;
-      max-width: none;
-      display: grid;
-      grid-template-columns: 1fr;
-      align-items: center;
-      padding: 0;
-      overflow: hidden;
-    }
-    .hero__bg {
-      position: absolute;
-      inset: 0;
-      background-image: url("BD3D75D0-98E8-45FC-86B2-894AB3064A32.png");
-      background-size: cover;
-      background-position: center;
-      filter: saturate(1.15) contrast(1.05) hue-rotate(-8deg);
-      z-index: 0;
-    }
-    .hero__bg::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(10,0,16,0.35) 0%, rgba(10,0,16,0.85) 85%, var(--chaos-black) 100%),
-        repeating-linear-gradient(0deg, rgba(0,0,0,0) 0, rgba(0,0,0,0) 3px, rgba(0,0,0,0.4) 4px, rgba(0,0,0,0) 5px);
-    }
-    .hero__content {
-      position: relative;
-      z-index: 1;
-      padding: clamp(48px, 10vw, 120px) clamp(16px, 6vw, 80px);
-      max-width: 1240px;
-      margin: 0 auto;
-      width: 100%;
-      box-sizing: border-box;
-    }
-
-    /* Identity flicker: nonrocker <-> Turbolag */
-    .identity {
-      position: relative;
-      display: inline-block;
-      color: #fff;
-    }
-    .identity__a, .identity__b {
-      display: inline-block;
-      transition: opacity 0.18s steps(2, end);
-    }
-    .identity__b {
-      position: absolute;
-      inset: 0;
-      color: var(--chaos-green);
-      font-family: 'Bungee', sans-serif;
-      letter-spacing: -0.02em;
-      transform: skewX(-4deg);
-      opacity: 0;
-    }
-    @keyframes flicker {
-      0%, 62% { opacity: 1; }
-      63%, 70% { opacity: 0; }
-      71%, 76% { opacity: 1; }
-      77%, 80% { opacity: 0; }
-      81%, 100% { opacity: 1; }
-    }
-    @keyframes flicker-inv {
-      0%, 62% { opacity: 0; }
-      63%, 70% { opacity: 1; }
-      71%, 76% { opacity: 0; }
-      77%, 80% { opacity: 1; }
-      81%, 100% { opacity: 0; }
-    }
-    .identity__a { animation: flicker 7s infinite; }
-    .identity__b { animation: flicker-inv 7s infinite; }
-
-    .hero__strike {
-      display: inline-block;
-      text-decoration: line-through;
-      text-decoration-color: var(--chaos-pink);
-      text-decoration-thickness: 0.06em;
-      opacity: 0.6;
-      font-size: 0.42em;
-      font-family: 'Major Mono Display', monospace;
-      letter-spacing: 0.1em;
-      margin-right: 0.5em;
-    }
-    .hero__sub {
-      font-family: 'Major Mono Display', monospace;
-      letter-spacing: 0.14em;
-      color: var(--chaos-green);
-      font-size: clamp(14px, 1.8vw, 22px);
-      margin: 18px 0 0;
-      text-transform: uppercase;
-    }
-    .hero__tag {
-      color: #fff;
-      opacity: 0.85;
-      font-size: clamp(16px, 1.6vw, 22px);
-      margin: 14px 0 40px;
-      max-width: 60ch;
-    }
-    .hero__ctas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-    }
-
-    /* Floating Win95-style faux dialog */
-    .win95 {
-      position: absolute;
-      background: #c0c0c0;
-      color: #000;
-      border: 2px solid #fff;
-      box-shadow: inset -2px -2px #000, inset 2px 2px #dfdfdf, 4px 4px 0 rgba(0,0,0,0.6);
-      font-family: 'VT323', monospace;
-      font-size: 16px;
-      width: 280px;
-      z-index: 3;
-    }
-    .win95__title {
-      background: linear-gradient(90deg, #000080, #1084d0);
-      color: #fff;
-      padding: 3px 6px;
-      display: flex;
-      justify-content: space-between;
-      font-family: 'Press Start 2P', monospace;
-      font-size: 8px;
-      letter-spacing: 0.08em;
-    }
-    .win95__body { padding: 12px 10px; }
-    .win95__btns {
-      display: flex;
-      gap: 6px;
-      justify-content: flex-end;
-      padding: 0 10px 10px;
-    }
-    .win95__btn {
-      font-family: inherit;
-      background: #c0c0c0;
-      color: #000;
-      border: 2px solid #fff;
-      box-shadow: inset -2px -2px #000, inset 2px 2px #dfdfdf;
-      padding: 4px 14px;
-      cursor: pointer;
-      font-size: 14px;
-    }
-    .win95--1 { top: 12%; right: 4%; transform: rotate(2deg); }
-    .win95--2 { bottom: 6%; left: 4%; transform: rotate(-3deg); width: 260px; }
-    @media (max-width: 720px) { .win95 { display: none; } }
-
-    /* =====================================================================
-       BIO
-       ===================================================================== */
-    .bio__grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-    }
-    @media (min-width: 880px) {
-      .bio__grid { grid-template-columns: 1.4fr 1fr; }
-    }
-    .bio__text p {
-      font-size: clamp(16px, 1.4vw, 20px);
-      line-height: 1.55;
-      margin: 0 0 18px;
-      color: #f4eaff;
-    }
-    .bio__pull {
-      font-family: 'Metal Mania', cursive;
-      font-size: clamp(28px, 4vw, 44px);
-      color: var(--chaos-green);
-      border-left: 6px solid var(--chaos-pink);
-      padding: 8px 0 8px 20px;
-      margin: 30px 0;
-      line-height: 1.15;
-    }
-    .bio__tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 18px;
-    }
-    .tag {
-      background: rgba(255, 0, 204, 0.12);
-      color: var(--chaos-pink);
-      border: 1px solid var(--chaos-pink);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-family: 'Press Start 2P', monospace;
-      font-size: 9px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .bio__sidekick {
-      border: 1px dashed rgba(57, 255, 20, 0.6);
-      padding: 16px;
-      font-family: 'VT323', monospace;
-      font-size: 18px;
-      color: var(--chaos-green);
-      background: rgba(57, 255, 20, 0.04);
-    }
-    .bio__sidekick h4 {
-      margin: 0 0 8px;
-      font-family: 'Press Start 2P', monospace;
-      font-size: 11px;
-      color: var(--chaos-pink);
-      letter-spacing: 0.1em;
-    }
-    .progress {
-      height: 14px;
-      background: #1a0030;
-      border: 1px solid var(--chaos-pink);
-      margin-top: 8px;
-      overflow: hidden;
-      position: relative;
-    }
-    .progress__bar {
-      width: 13%;
-      height: 100%;
-      background: repeating-linear-gradient(45deg, var(--chaos-pink), var(--chaos-pink) 6px, var(--chaos-violet) 6px, var(--chaos-violet) 12px);
-      animation: rebrand 9s steps(13) infinite;
-    }
-    @keyframes rebrand {
-      0% { width: 11%; }
-      40% { width: 18%; }
-      45% { width: 7%; }
-      80% { width: 22%; }
-      100% { width: 13%; }
-    }
-
-    /* =====================================================================
-       MEMBER CARDS
-       ===================================================================== */
-    .members__grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 22px;
-    }
-    .member {
-      background: linear-gradient(160deg, rgba(255,0,204,0.08), rgba(57,255,20,0.04));
-      border: 1px solid rgba(255, 0, 204, 0.4);
-      padding: 18px;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .member:hover {
-      transform: translateY(-3px) rotate(-0.5deg);
-      box-shadow: 6px 6px 0 var(--chaos-pink);
-    }
-    .member__portrait {
-      aspect-ratio: 1 / 1;
-      background-size: cover;
-      background-position: center;
-      margin-bottom: 14px;
-      filter: contrast(1.05) saturate(1.1);
-      border: 1px solid rgba(57, 255, 20, 0.4);
-    }
-    .member__name {
-      font-family: 'Metal Mania', cursive;
-      font-size: 28px;
-      color: #fff;
-      margin: 0 0 6px;
-      text-shadow: 2px 2px 0 var(--chaos-pink);
-    }
-    .member__role {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 9px;
-      color: var(--chaos-green);
-      letter-spacing: 0.08em;
-      margin-bottom: 10px;
-    }
-    .member__bio {
-      font-size: 16px;
-      color: #d9c8ff;
-      line-height: 1.35;
-    }
-    .member__stamp {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      font-family: 'Press Start 2P', monospace;
-      font-size: 7px;
-      color: var(--chaos-amber);
-      border: 1px solid var(--chaos-amber);
-      padding: 2px 5px;
-      transform: rotate(8deg);
-    }
-
-    /* =====================================================================
-       MUSIC
-       ===================================================================== */
-    .music__grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-    }
-    @media (min-width: 940px) {
-      .music__grid { grid-template-columns: 320px 1fr; }
-    }
-    .music__cover {
-      aspect-ratio: 1 / 1;
-      background-image: url("ECFCB7E5-CA55-4D86-832B-4D83CA05E511.png");
-      background-size: cover;
-      background-position: center;
-      border: 1px solid var(--chaos-pink);
-      box-shadow: 8px 8px 0 var(--chaos-violet);
-      position: relative;
-    }
-    .music__cover::after {
-      content: "NRK-2024  33⅓ RPM  STEREO";
-      position: absolute;
-      left: -1px;
-      bottom: -28px;
-      font-family: 'Press Start 2P', monospace;
-      font-size: 9px;
-      color: var(--chaos-green);
-      letter-spacing: 0.1em;
-    }
-    .tracks {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: 'VT323', monospace;
-      font-size: 18px;
-      color: #fff;
-    }
-    .tracks th, .tracks td {
-      text-align: left;
-      padding: 8px 10px;
-      border-bottom: 1px dashed rgba(255,0,204,0.25);
-    }
-    .tracks th {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 9px;
-      color: var(--chaos-pink);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border-bottom: 1px solid var(--chaos-pink);
-    }
-    .tracks td.num { color: var(--chaos-green); width: 36px; }
-    .tracks td.time { color: var(--chaos-amber); width: 70px; text-align: right; }
-    .tracks tr.highlight td { background: rgba(255,0,204,0.06); }
-    .tracks .meta { color: var(--chaos-cyan); font-size: 14px; }
-    .play {
-      cursor: pointer;
-      background: transparent;
-      border: 1px solid var(--chaos-green);
-      color: var(--chaos-green);
-      font-family: 'VT323', monospace;
-      font-size: 14px;
-      padding: 2px 8px;
-      letter-spacing: 0.1em;
-    }
-    .play:hover { background: var(--chaos-green); color: #000; }
-    .credits {
-      margin-top: 22px;
-      padding: 14px;
-      border: 1px dashed rgba(57,255,20,0.5);
-      font-family: 'VT323', monospace;
-      font-size: 16px;
-      color: var(--chaos-green);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 8px 22px;
-    }
-    .credits strong { color: var(--chaos-pink); font-family: 'Press Start 2P', monospace; font-size: 9px; letter-spacing: 0.08em; }
-
-    /* Metaldata callout (track 1 special art) */
-    .metaldata {
-      margin-top: 32px;
-      padding: 20px;
-      background: rgba(0,0,0,0.6);
-      border: 1px solid var(--chaos-green);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 14px;
-      align-items: center;
-    }
-    .metaldata__logo {
-      aspect-ratio: 3 / 2;
-      background-size: contain;
-      background-position: center;
-      background-repeat: no-repeat;
-      filter: invert(1);
-    }
-    .metaldata__logo.kawaii { filter: none; background-color: #fff; }
-    .metaldata__note {
-      grid-column: 1 / -1;
-      color: var(--chaos-amber);
-      font-family: 'VT323', monospace;
-      font-size: 16px;
-    }
-    .metaldata__note strong {
-      color: var(--chaos-pink);
-      font-family: 'Press Start 2P', monospace;
-      font-size: 10px;
-      letter-spacing: 0.1em;
-    }
-
-    /* =====================================================================
-       GALLERY
-       ===================================================================== */
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      grid-auto-rows: 220px;
-      gap: 10px;
-    }
-    .gallery__cell {
-      background-size: cover;
-      background-position: center;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.18s ease, filter 0.18s ease;
-      border: 1px solid rgba(255,0,204,0.3);
-    }
-    .gallery__cell:hover {
-      transform: rotate(-1deg) scale(1.02);
-      filter: hue-rotate(20deg) saturate(1.3);
-      z-index: 1;
-    }
-    .gallery__cell.wide { grid-column: span 2; }
-    .gallery__cell.tall { grid-row: span 2; }
-    .gallery__cell::after {
-      content: attr(data-caption);
-      position: absolute;
-      left: 6px;
-      bottom: 6px;
-      background: rgba(0,0,0,0.7);
-      color: var(--chaos-green);
-      font-family: 'VT323', monospace;
-      font-size: 14px;
-      padding: 2px 6px;
-      opacity: 0;
-      transition: opacity 0.18s;
-    }
-    .gallery__cell:hover::after { opacity: 1; }
-
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.92);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
-      padding: 24px;
-      cursor: pointer;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 92vw;
-      max-height: 84vh;
-      border: 2px solid var(--chaos-pink);
-      box-shadow: 12px 12px 0 var(--chaos-green);
-    }
-    .lightbox__caption {
-      position: absolute;
-      bottom: 22px;
-      left: 0;
-      right: 0;
-      text-align: center;
-      color: var(--chaos-green);
-      font-family: 'VT323', monospace;
-      font-size: 22px;
-    }
-
-    /* =====================================================================
-       PRESS
-       ===================================================================== */
-    .press__grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 22px;
-    }
-    .quote {
-      padding: 22px;
-      background: rgba(255, 0, 204, 0.05);
-      border-top: 3px solid var(--chaos-pink);
-      position: relative;
-    }
-    .quote::before {
-      content: "“";
-      position: absolute;
-      top: -8px;
-      left: 8px;
-      font-size: 80px;
-      color: var(--chaos-green);
-      font-family: 'Metal Mania', cursive;
-      line-height: 1;
-    }
-    .quote__text {
-      font-family: 'Major Mono Display', monospace;
-      font-size: 18px;
-      line-height: 1.35;
-      color: #fff;
-      margin: 16px 0 14px 30px;
-    }
-    .quote__by {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 9px;
-      color: var(--chaos-green);
-      letter-spacing: 0.08em;
-      margin-left: 30px;
-    }
-    .quote__star {
-      margin-left: 30px;
-      color: var(--chaos-amber);
-      letter-spacing: 0.2em;
-      font-size: 14px;
-      margin-top: 4px;
-    }
-
-    /* =====================================================================
-       TOUR
-       ===================================================================== */
-    .tour {
-      width: 100%;
-      border-collapse: collapse;
-      font-family: 'VT323', monospace;
-      font-size: 18px;
-      color: #fff;
-    }
-    .tour th, .tour td {
-      padding: 10px 12px;
-      border-bottom: 1px dashed rgba(57,255,20,0.25);
-      text-align: left;
-    }
-    .tour th {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 9px;
-      color: var(--chaos-green);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      border-bottom: 1px solid var(--chaos-green);
-    }
-    .tour td.date { color: var(--chaos-amber); width: 130px; }
-    .tour td.status .dot {
-      display: inline-block;
-      width: 10px; height: 10px;
-      border-radius: 50%;
-      margin-right: 6px;
-      vertical-align: middle;
-    }
-    .dot.go     { background: var(--chaos-green); box-shadow: 0 0 8px var(--chaos-green); }
-    .dot.meh    { background: var(--chaos-amber); box-shadow: 0 0 8px var(--chaos-amber); }
-    .dot.no     { background: var(--chaos-pink); box-shadow: 0 0 8px var(--chaos-pink); }
-    .tour td.status { color: #d9c8ff; }
-    .tour tr:hover td { background: rgba(255,0,204,0.04); }
-
-    /* =====================================================================
-       CONTACT / FOOTER
-       ===================================================================== */
-    .contact {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 22px;
-    }
-    @media (min-width: 760px) {
-      .contact { grid-template-columns: 1.2fr 1fr; }
-    }
-    .contact__card {
-      padding: 22px;
-      border: 1px solid var(--chaos-pink);
-      background: rgba(122, 0, 255, 0.06);
-    }
-    .contact__row {
-      display: grid;
-      grid-template-columns: 110px 1fr;
-      gap: 8px 18px;
-      margin-bottom: 10px;
-      font-family: 'VT323', monospace;
-      font-size: 18px;
-    }
-    .contact__row strong {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 9px;
-      color: var(--chaos-green);
-      letter-spacing: 0.08em;
-    }
-    .contact__row a { color: var(--chaos-cyan); text-decoration: none; }
-    .contact__row a:hover { color: var(--chaos-pink); }
-    .socials {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 50px 16px 70px;
-      color: rgba(244, 234, 255, 0.5);
-      font-family: 'VT323', monospace;
-      font-size: 16px;
-      border-top: 1px dashed rgba(57, 255, 20, 0.35);
-    }
-    footer .small {
-      font-family: 'Press Start 2P', monospace;
-      font-size: 8px;
-      letter-spacing: 0.08em;
-      color: var(--chaos-pink);
-    }
-
-    /* Decorative stickers */
-    .sticker {
-      position: absolute;
-      font-family: 'Press Start 2P', monospace;
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      padding: 6px 8px;
-      background: var(--chaos-amber);
-      color: #000;
-      transform: rotate(-6deg);
-      pointer-events: none;
-      box-shadow: 3px 3px 0 #000;
-      z-index: 2;
-    }
-    .sticker--advisory { background: #000; color: #fff; border: 2px solid #fff; }
-    .sticker--explicit { background: var(--chaos-pink); color: #000; }
-    .sticker--666     { background: var(--chaos-green); color: #000; transform: rotate(7deg); }
-
-    /* S2 polish: minor overrides so accents fit the chaos backdrop */
-    sp-theme { display: block; }
-    sp-button[variant="accent"]::part(button) {
-      /* fall back if the part isn't exposed; harmless otherwise */
-    }
-  </style>
+.lift{position:fixed;right:max(12px,env(safe-area-inset-right));top:50%;translate:0 -50%;z-index:40;display:grid;gap:8px;padding:10px;background:#1b1b2e;border:3px solid #5a567e;box-shadow:0 8px 30px rgba(0,0,0,.6)}
+.lift button{position:relative;appearance:none;display:grid;place-items:center;width:46px;height:46px;margin:0;padding:0;border:2px solid #5a567e;border-radius:50%;background:#0b0b18;color:#b3aedb;font:700 26px/1 var(--sign);text-align:center;touch-action:manipulation;transition:background .12s,color .12s,box-shadow .12s}
+.lift button span{display:block;line-height:1;translate:0 -.04em}
+@supports (text-box:trim-both cap alphabetic){.lift button span{text-box:trim-both cap alphabetic;translate:none}}
+.lift button:active{scale:.92}
+.lift .stop[aria-current=true]{background:var(--acid);border-color:var(--acid);color:#111}
+.lift .stop.called{border-color:var(--acid);color:var(--acid);box-shadow:0 0 0 3px rgba(223,255,0,.25),0 0 18px rgba(223,255,0,.7)}
+.lift .stop[aria-current=true].called{color:#111}
+.lift .badge{background:var(--acid);border-color:var(--acid)}
+.lift .badge img{width:40px;height:40px}
+.lift output{display:none}
+@media(hover:hover){.lift button:hover{border-color:#fff;color:#fff}.lift .stop[aria-current=true]:hover{color:#111}
+.lift .stop::after{content:attr(data-name);position:absolute;right:calc(100% + 16px);top:50%;translate:0 -50%;padding:5px 12px 8px;background:#0b0819;border:3px solid var(--text);color:var(--text);font:24px/1 var(--say);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s}
+.lift .stop:hover::after,.lift .stop:focus-visible::after{opacity:1}}
+@media(max-width:820px){.lift{left:0;right:0;top:auto;bottom:0;translate:none;grid-template-columns:repeat(7,46px);justify-content:center;gap:4px min(8px,1.6vw);padding:4px 6px max(8px,env(safe-area-inset-bottom));border-width:3px 0 0}
+.lift output{display:block;grid-column:1/-1;text-align:center;font:24px/1.05 var(--say);color:var(--acid);min-height:1.05em}
+.lift .stop::after{content:none}
+.base .end{padding-bottom:calc(116px + env(safe-area-inset-bottom))}.bubble{bottom:calc(min(40svh,74vw) + 100px)}}
+@media(max-width:374px){.lift{grid-template-columns:repeat(7,42px)}.lift button{width:42px;height:42px}}
+.doors{position:fixed;inset:0;z-index:30;overflow:hidden;visibility:hidden;transition:visibility 0s .36s}
+.doors i{position:absolute;top:0;bottom:0;width:50.2%;background:linear-gradient(90deg,#4b4962,#6b688a 40%,#55526f);transition:transform .34s cubic-bezier(.65,0,.3,1)}
+.doors i:first-child{left:0;transform:translateX(-101%);border-right:3px solid #1b1b2e}.doors i:nth-child(2){right:0;transform:translateX(101%);border-left:3px solid #1b1b2e}
+.doors .sign{position:absolute;left:50%;top:40%;translate:-50% -50%;width:min(86vw,560px);padding:20px 16px 26px;text-align:center;background:#0b0b18;border:5px solid #2c2a44;color:var(--acid);opacity:0;transition:opacity .1s}
+.doors .sign b{display:block;font:700 min(34vw,230px)/.86 var(--sign);font-variant-numeric:tabular-nums;text-shadow:0 0 .16em rgba(223,255,0,.5)}
+.doors .sign small{display:block;margin-top:10px;font:clamp(28px,7vw,44px)/1 var(--say);color:var(--text)}
+.doors.shut{visibility:visible;transition-delay:0s}.doors.shut i{transform:none}.doors.shut .sign{opacity:1;transition-delay:.2s}
+@media(prefers-reduced-motion:reduce){.paper{display:none}html{scroll-behavior:auto}.doors{display:none!important}.hit,.crowd button:hover{animation:none}}
+</style>
 </head>
 <body>
+<nav class="lift" aria-label="Lift"><button class="badge" type="button" data-to="roof" aria-label="nonrocker records, up to the roof"><img src="art/logo/final.webp" width="40" height="40" alt=""></button><output aria-live="polite"></output></nav>
+<div class="doors" aria-hidden="true"><i></i><i></i><div class="sign"><b></b><small></small></div></div>
 
-<!-- ===================================================================
-     STICKY TICKER (chaos signal)
-     =================================================================== -->
-<div class="ticker" role="status" aria-label="rebrand status ticker">
-  <div class="ticker__track">
-    ▓▓▓ REBRAND IN PROGRESS ▓ NONROCKER → TURBOLAG ▓ STATUS: 13% ▓ EST. ARRIVAL: NEVER ▓ SOJU LEVEL: CRITICAL ▓ KAZOO COUNT: 4 ▓ DIDGERIDOO COUNT: 1 (broken) ▓ PARENTAL ADVISORY: EXISTENTIAL CONTENT ▓ © 2024 NONROCKER · ALL WRONGS RESERVED ▓ MADE IN CYBERSPACE ▓ NO BPM NO GOD ▓ PLEASE DO NOT FEED THE BAND ▓▓▓
+<header class="roof" id="roof" data-floor="R" data-name="The roof" aria-label="Roof">
+  <picture><source media="(max-width:820px) and (max-aspect-ratio:1/1)" srcset="art/bg-roof-tall.webp"><img class="sky" src="art/bg-roof.webp" alt=""></picture>
+  <div class="board">
+    <h1>nonrocker records<i>.com</i></h1>
+    <p>The party is up here. Everything else is downstairs.</p>
   </div>
-</div>
-
-<sp-theme color="dark" scale="medium" theme="spectrum-two">
-
-<!-- ===================================================================
-     1. HERO
-     =================================================================== -->
-<section class="hero" id="hero">
-  <div class="hero__bg" aria-hidden="true"></div>
-
-  <div class="win95 win95--1" aria-hidden="true">
-    <div class="win95__title"><span>nonrocker.exe</span><span>_ □ X</span></div>
-    <div class="win95__body">Reality not found.<br/>Would you like to install delirium?</div>
-    <div class="win95__btns">
-      <button class="win95__btn">OK</button>
-      <button class="win95__btn">Cancel</button>
-      <button class="win95__btn">Fuck it</button>
-    </div>
+  <div class="bubble" id="bubble" role="status"></div>
+  <div class="crowd">
+    <button class="big-only" style="--h:72%" type="button" data-say="clive" aria-label="Clive"><img src="art/clive.webp" alt=""></button>
+    <button class="big-only" style="--h:80%" type="button" data-say="matt" aria-label="Matt"><img src="art/matt.webp" alt=""></button>
+    <button class="one" style="--h:74%" type="button" data-say="roadie" aria-label="Roadie"><img src="art/roadie.webp" alt=""></button>
+    <button class="glow" style="--h:112%" type="button" data-say="ball" aria-label="The dog with the crystal ball: ask it something"><img src="art/shiba-ball-cut.webp" alt=""></button>
+    <button class="one" style="--h:62%" type="button" data-say="pedal" aria-label="The pedal with teeth"><img src="art/pedal-awake.webp" alt=""></button>
+    <button class="big-only" style="--h:80%" type="button" data-say="haven" aria-label="Haven"><img src="art/haven.webp" alt=""></button>
+    <button class="big-only" style="--h:78%" type="button" data-say="mallory" aria-label="Mallory"><img src="art/mallory.webp" alt=""></button>
   </div>
+</header>
 
-  <div class="win95 win95--2" aria-hidden="true">
-    <div class="win95__title"><span>System Message</span><span>_ □ X</span></div>
-    <div class="win95__body">soju.exe has stopped responding.<br/>Yes / No / Maybe</div>
-  </div>
-
-  <div class="hero__content">
-    <div class="pixel" style="color: var(--chaos-pink); margin-bottom: 18px;">
-      <span class="hero__strike">formerly nonrocker</span> presents
-    </div>
-    <h1 class="display display--xl" aria-label="nonrocker (rebranding to Turbolag)">
-      <span class="identity">
-        <span class="identity__a">nonrocker</span>
-        <span class="identity__b" aria-hidden="true">TURBOLAG</span>
-      </span>
-    </h1>
-    <p class="hero__sub">soju · kazoos · didgeridoos · digital audio</p>
-    <p class="hero__tag">
-      Five-piece (allegedly) cyber-kazoo combo recorded somewhere between
-      competence and chaos. Out now on Soju Nation / Future Delusions Entertainment.
-      No rules. Just noise. Please send help.
-    </p>
-
-    <div class="hero__ctas">
-      <sp-button variant="accent" size="xl" href="mailto:booking@nonrocker.fake?subject=Book%20the%20band%20before%20we%20rebrand%20again">
-        Book the band
-      </sp-button>
-      <sp-button variant="secondary" size="xl" treatment="outline" onclick="document.getElementById('music').scrollIntoView({behavior:'smooth'})">
-        Hear the tracks
-      </sp-button>
-      <sp-button variant="primary" size="xl" treatment="outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
-        Press kit
-      </sp-button>
-    </div>
-  </div>
+<main>
+<section class="floor" id="f4" data-floor="4" data-name="The booth" style="--at:50% 42%">
+  <div class="room"><img src="art/ah-booth.webp" alt="The booth: Matt at the mixing desk, Haven drumming behind the glass" loading="lazy"></div>
+  <div class="in"><div><h2>The booth</h2><p>The band is in the next room. It still has no name, and it is louder than it looks.</p></div>
+    <a class="record" href="epk.html#music"><img src="art/cover-nrk-2024.webp" width="900" height="900" alt="Album cover: a statue, a green bottle, a kazoo and a didgeridoo falling into a purple whirlpool" loading="lazy"><div><b>Soju, Kazoos and Didgeridoos</b><span>by nonrocker. Catalogue number NRK-2024, track one is Metaldata. The cover is finished.</span></div></a></div>
 </section>
-
-<!-- ===================================================================
-     2. BIO
-     =================================================================== -->
-<section id="bio">
-  <div class="pixel" style="color: var(--chaos-green); margin-bottom: 10px;">// 02_BIO.TXT</div>
-  <h2 class="display display--lg">Who, allegedly</h2>
-
-  <div class="bio__grid">
-    <div class="bio__text">
-      <p>
-        <strong style="color: var(--chaos-pink); font-family: 'Bungee', sans-serif;">nonrocker</strong>
-        (<s>nonrocker</s> <em>Turbolag</em>, <s>Turbolag</s> <em>TurboLag</em>, the matter is unresolved)
-        formed in a Salt Lake basement somewhere between the second and third soju. The brief was
-        simple: do not make rock. Make whatever the opposite of rock is, but with more kazoos and
-        slightly more remorse.
-      </p>
-      <p>
-        The band operates at the intersection of vaporwave, digital hardcore, and the Sunday-morning
-        feeling of waking up next to a Windows 95 install disc. Their debut LP
-        <em>Soju, Kazoos and Didgeridoos</em> (NRK-2024) is engineered to crash whichever app
-        you play it in. Reviews have been swift, brief, and largely sent from legal departments.
-      </p>
-      <p>
-        The rebrand to <strong style="color: var(--chaos-green); font-family: 'Bungee', sans-serif;">Turbolag</strong>
-        has been in progress for an indeterminate number of months. The bassist insists it is two words.
-        The drummer insists there is no drummer. We are not taking questions at this time.
-      </p>
-
-      <blockquote class="bio__pull">
-        Recorded somewhere between competence and chaos.
-      </blockquote>
-
-      <div class="pixel" style="color: var(--chaos-amber); margin-bottom: 6px;">SOUNDS LIKE</div>
-      <div class="bio__tags">
-        <span class="tag">vaporwave</span>
-        <span class="tag">digital hardcore</span>
-        <span class="tag">nu-kazoo</span>
-        <span class="tag">didgeri-doom</span>
-        <span class="tag">Seoul-fi</span>
-        <span class="tag">existential leakage</span>
-        <span class="tag">corporate burnout</span>
-        <span class="tag">windows 95 worship</span>
-      </div>
-    </div>
-
-    <aside class="bio__sidekick">
-      <h4>// REBRAND_STATUS.LOG</h4>
-      <div>Current name: <span style="color: var(--chaos-pink)">nonrocker</span></div>
-      <div>Pending name: <span style="color: var(--chaos-amber)">Turbolag</span></div>
-      <div>Alt casing under review: TurboLag · turbolag · TURBOLAG · turbo lag</div>
-      <div class="progress" aria-label="rebrand progress 13%"><div class="progress__bar"></div></div>
-      <div style="margin-top: 10px;">Confidence level: <span style="color: var(--chaos-amber)">moderate to declining</span></div>
-      <div style="margin-top: 16px; padding-top: 12px; border-top: 1px dashed rgba(57,255,20,0.4);">
-        <div style="color: var(--chaos-pink); font-family: 'Press Start 2P', monospace; font-size: 9px; letter-spacing: 0.1em;">// QUICK_FACTS</div>
-        <div style="margin-top: 8px;">Formed: 2024 · Salt Lake City, UT</div>
-        <div>Members: 5 (debatable)</div>
-        <div>Kazoos owned: 4</div>
-        <div>Didgeridoos owned: 1 (cracked)</div>
-        <div>Soju shots logged: 412</div>
-        <div>Songs about Windows 95: 3</div>
-      </div>
-    </aside>
-  </div>
+<section class="floor" id="f3" data-floor="3" data-name="The dressing room" style="--at:50% 40%">
+  <div class="room"><img src="art/ah-setroom.webp" alt="The dressing room: the dog reads a set list behind a flight case" loading="lazy"></div>
+  <div class="in"><div><h2>The dressing room</h2><p>Do not disturb the dog. Everything else in here can be played with.</p></div>
+    <ul><li><a href="games/dont-fear-the-repo/"><b>Don't Fear the Repo</b><span>A dog, a reaper and a book that should have stayed shut.</span></a></li>
+    <li><a href="game.html"><b>Nonrocker Invaders</b><span>A statue shoots at soju bottles. There is a boss. Bring a keyboard.</span></a></li>
+    <li><a href="tamagotchi-band-manager.html"><b>Band Manager</b><span>Keep a band alive on a very small screen.</span></a></li></ul></div>
 </section>
-
-<!-- ===================================================================
-     3. MEMBERS
-     =================================================================== -->
-<section id="members">
-  <div class="pixel" style="color: var(--chaos-green); margin-bottom: 10px;">// 03_MEMBERS.SYS</div>
-  <h2 class="display display--lg">The accused</h2>
-  <p style="color: rgba(244,234,255,0.7); font-family: 'VT323', monospace; font-size: 18px; margin: 0 0 28px;">
-    Five people who agreed to this in writing. Two of them now claim they did not.
-  </p>
-
-  <div class="members__grid">
-    <article class="member">
-      <div class="member__stamp">VOX</div>
-      <div class="member__portrait" style="background-image: url('BD3D75D0-98E8-45FC-86B2-894AB3064A32.png'); background-position: center 12%;"></div>
-      <h3 class="member__name">Yung Soju</h3>
-      <div class="member__role">KAZOO · SCREAMS · LIABILITY</div>
-      <p class="member__bio">
-        Lead kazoo, occasional vocalist. Lives off convenience-store gimbap and three hours of sleep.
-        Once finished a set inside the dumpster on the album cover. Claims to remember none of it.
-      </p>
-    </article>
-
-    <article class="member">
-      <div class="member__stamp">LOW END</div>
-      <div class="member__portrait" style="background-image: url('CABED3F4-1567-45B8-8B84-15D96F664CA5.png'); background-position: 25% center;"></div>
-      <h3 class="member__name">DJ 막걸리</h3>
-      <div class="member__role">DIDGERIDOO · DROP-INS · CRASHES</div>
-      <p class="member__bio">
-        Sole keeper of the band's one cracked didgeridoo. Doubles as live audio engineer until
-        approximately track 4, after which the audio engineers itself.
-      </p>
-    </article>
-
-    <article class="member">
-      <div class="member__stamp">LEAD</div>
-      <div class="member__portrait" style="background-image: url('8F75C3AB-B236-42F3-BB35-2BB2F5D0B79A.png'); background-position: center 10%;"></div>
-      <h3 class="member__name">STATUE.EXE</h3>
-      <div class="member__role">VOX · MARBLE · GREEN GOO</div>
-      <p class="member__bio">
-        Frontperson. Made entirely of cracked plaster and unprocessed grief. Does not blink, does not
-        encore. Allegedly weeps a fluid resembling soju on the third verse of every song.
-      </p>
-    </article>
-
-    <article class="member">
-      <div class="member__stamp">FX</div>
-      <div class="member__portrait" style="background-image: url('D36C7D8E-2EC2-404C-8F39-C1C0759E2CF0.png'); background-position: center 20%;"></div>
-      <h3 class="member__name">NULLSOFT</h3>
-      <div class="member__role">SAMPLES · WIN95 · MS PAINT</div>
-      <p class="member__bio">
-        Sample wrangler. Refuses to use any DAW released after 1998. Sole proprietor of the band's
-        Pepe collection. Has not opened a file dialog since 2003.
-      </p>
-    </article>
-
-    <article class="member">
-      <div class="member__stamp">UNCONFIRMED</div>
-      <div class="member__portrait" style="background-image: url('8F82E415-53A6-46B7-AFDE-FC8C5472B282.png'); background-position: 60% 20%;"></div>
-      <h3 class="member__name">??? (the drummer)</h3>
-      <div class="member__role">DRUMS · MAYBE · UNCONFIRMED</div>
-      <p class="member__bio">
-        The drummer maintains that they are not the drummer, and that there is no drummer. We have
-        footage. We have witnesses. We do not have a drummer. The matter is in arbitration.
-      </p>
-    </article>
-  </div>
+<section class="floor" id="f2" data-floor="2" data-name="The stacks" style="--at:50% 40%">
+  <div class="room"><img src="art/ah-stacks.webp" alt="The stacks: Clive files records by mood" loading="lazy"></div>
+  <div class="in"><div><h2>The stacks</h2><p>About sixty pages, filed by mood. Clive knows where they are and would like you to fill in a form.</p></div>
+    <ul><li><a href="variations.html"><b>All of it</b><span>The full directory.</span></a></li>
+    <li><a href="grimoire.html"><b>The Grimoire</b><span>Everything we know, written down by candle.</span></a></li>
+    <li><a href="haunted-desktop.html"><b>Haunted Desktop</b><span>Someone left the computer on.</span></a></li></ul></div>
 </section>
-
-<!-- ===================================================================
-     4. MUSIC
-     =================================================================== -->
-<section id="music">
-  <div class="pixel" style="color: var(--chaos-green); margin-bottom: 10px;">// 04_MUSIC.DAT</div>
-  <h2 class="display display--lg">The record</h2>
-  <p style="color: rgba(244,234,255,0.75); font-family: 'VT323', monospace; font-size: 20px; margin: 0 0 30px;">
-    <em>Soju, Kazoos and Didgeridoos</em> · NRK-2024 · 33⅓ RPM · Stereo · Soju Nation
-  </p>
-
-  <div class="music__grid">
-    <div class="music__cover" aria-label="Soju, Kazoos and Didgeridoos album cover"></div>
-
-    <div>
-      <table class="tracks" aria-label="album tracklist">
-        <thead>
-          <tr><th>#</th><th>Title</th><th></th><th style="text-align:right;">Time</th></tr>
-        </thead>
-        <tbody>
-          <tr class="highlight">
-            <td class="num">01</td>
-            <td><strong>Metaldata</strong> <span class="meta">(opener / one song, three logos)</span></td>
-            <td><button class="play" onclick="kazoo()">▶ play</button></td>
-            <td class="time">3:11</td>
-          </tr>
-          <tr>
-            <td class="num">02</td>
-            <td>Daehan Dreamscape</td>
-            <td><button class="play" onclick="kazoo()">▶ play</button></td>
-            <td class="time">4:02</td>
-          </tr>
-          <tr>
-            <td class="num">03</td>
-            <td>Seoul Sleepover <span class="meta">feat. Yung Soju</span></td>
-            <td><button class="play" onclick="kazoo()">▶ play</button></td>
-            <td class="time">3:47</td>
-          </tr>
-          <tr>
-            <td class="num">04</td>
-            <td>Kazoo Dreams</td>
-            <td><button class="play" onclick="kazoo()">▶ play</button></td>
-            <td class="time">2:18</td>
-          </tr>
-          <tr>
-            <td class="num">05</td>
-            <td>Windows 95 Love Theme</td>
-            <td><button class="play" onclick="kazoo()">▶ play</button></td>
-            <td class="time">5:11</td>
-          </tr>
-          <tr>
-            <td class="num">06</td>
-            <td>Glitch In My Soul</td>
-            <td><button class="play" onclick="kazoo()">▶ play</button></td>
-            <td class="time">3:33</td>
-          </tr>
-          <tr>
-            <td class="num">07</td>
-            <td>Didgeridon't</td>
-            <td><button class="play" onclick="kazoo()">▶ play</button></td>
-            <td class="time">4:20</td>
-          </tr>
-          <tr>
-            <td class="num">08</td>
-            <td>Cyber 호들이</td>
-            <td><button class="play" onclick="kazoo()">▶ play</button></td>
-            <td class="time">2:55</td>
-          </tr>
-          <tr>
-            <td class="num">09</td>
-            <td>Virtual 막걸리</td>
-            <td><button class="play" onclick="kazoo()">▶ play</button></td>
-            <td class="time">3:09</td>
-          </tr>
-          <tr>
-            <td class="num">10</td>
-            <td>help.png</td>
-            <td><button class="play" onclick="kazoo()">▶ play</button></td>
-            <td class="time">1:47</td>
-          </tr>
-          <tr>
-            <td class="num">11</td>
-            <td>Error 404: 인생 없음 <span class="meta">(bonus / hidden / not actually hidden)</span></td>
-            <td><button class="play" onclick="kazoo()">▶ play</button></td>
-            <td class="time">6:06</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="credits">
-        <div><strong>Cat #</strong><br/>NRK-2024 / NRK-666</div>
-        <div><strong>Runtime</strong><br/>40:19 (approx.)</div>
-        <div><strong>Label</strong><br/>Soju Nation / Future Delusions Ent.</div>
-        <div><strong>Year</strong><br/>2024</div>
-        <div><strong>Engineer</strong><br/>NULLSOFT (allegedly)</div>
-        <div><strong>Mastered at</strong><br/>a Best Buy parking lot</div>
-      </div>
-
-      <!-- METALDATA: track 1's three-headed identity -->
-      <div class="metaldata">
-        <div class="pixel" style="color: var(--chaos-amber); grid-column: 1 / -1;">// TRACK_01_ART.DIR</div>
-        <div class="metaldata__logo kawaii" style="background-image: url('C5983B52-D2D2-4679-9459-74E635C6DC60.png');" aria-label="metaldata kawaii logo"></div>
-        <div class="metaldata__logo" style="background-image: url('2DAFBE0E-39B2-4FF8-9992-0AA3CE9C7623.png');" aria-label="metaldata metal logo"></div>
-        <div class="metaldata__logo" style="background-image: url('A9C2AC0B-A0C6-471F-BDA5-1205DC56B31B.png');" aria-label="metaldata black metal logo"></div>
-        <p class="metaldata__note">
-          <strong>METALDATA</strong> · Track 1 ships with three official logos.
-          The designer was asked to pick a direction. The designer refused.
-          You are entitled to all three. We are sorry. You are welcome.
-        </p>
-      </div>
-    </div>
-  </div>
+<section class="floor" id="f1" data-floor="1" data-name="Management" style="--at:50% 40%">
+  <div class="room"><img src="art/ah-office.webp" alt="Management: Mallory on the phone" loading="lazy"></div>
+  <div class="in"><div><h2>Management</h2><p>A record label from Salt Lake City. Booking, press, kazoo repair. Mallory has prepared a speech either way.</p></div>
+    <ul><li><a href="mailto:nonrockerrecords@proton.me"><b>Write to us</b><span>nonrockerrecords@proton.me</span></a></li>
+    <li><a href="epk.html"><b>nonrocker, the press kit</b><span>The founding band. Vaporwave, Windows 95 and a gold kazoo.</span></a></li>
+    <li><a href="slides.html"><b>Turbolag, the press kit in slides</b><span>The same five members after an update.</span></a></li></ul></div>
 </section>
+</main>
 
-<!-- ===================================================================
-     5. GALLERY
-     =================================================================== -->
-<section id="gallery">
-  <div class="pixel" style="color: var(--chaos-green); margin-bottom: 10px;">// 05_GALLERY.IMG</div>
-  <h2 class="display display--lg">Visual evidence</h2>
-  <p style="color: rgba(244,234,255,0.7); font-family: 'VT323', monospace; font-size: 18px; margin: 0 0 24px;">
-    Click any cell to make it bigger. Will not improve.
-  </p>
-
-  <div class="gallery" id="galleryGrid">
-    <div class="gallery__cell wide" data-src="2D50CEEE-D2F0-4732-A252-5D48171F0CAD.png" data-caption="property of nonrocker · no bpm no god" style="background-image: url('2D50CEEE-D2F0-4732-A252-5D48171F0CAD.png');"></div>
-    <div class="gallery__cell" data-src="ECFCB7E5-CA55-4D86-832B-4D83CA05E511.png" data-caption="album cover · ECFC issue" style="background-image: url('ECFCB7E5-CA55-4D86-832B-4D83CA05E511.png');"></div>
-    <div class="gallery__cell" data-src="BD3D75D0-98E8-45FC-86B2-894AB3064A32.png" data-caption="hero variant · cracked bust" style="background-image: url('BD3D75D0-98E8-45FC-86B2-894AB3064A32.png');"></div>
-    <div class="gallery__cell" data-src="8F75C3AB-B236-42F3-BB35-2BB2F5D0B79A.png" data-caption="existential leakage 3:27 / 4:20" style="background-image: url('8F75C3AB-B236-42F3-BB35-2BB2F5D0B79A.png');"></div>
-    <div class="gallery__cell" data-src="8F82E415-53A6-46B7-AFDE-FC8C5472B282.png" data-caption="soju.exe has stopped responding" style="background-image: url('8F82E415-53A6-46B7-AFDE-FC8C5472B282.png');"></div>
-    <div class="gallery__cell" data-src="CABED3F4-1567-45B8-8B84-15D96F664CA5.png" data-caption="\\m/ · gold kazoo summons" style="background-image: url('CABED3F4-1567-45B8-8B84-15D96F664CA5.png');"></div>
-    <div class="gallery__cell" data-src="D36C7D8E-2EC2-404C-8F39-C1C0759E2CF0.png" data-caption="dead-eyes smiley · NRK-666" style="background-image: url('D36C7D8E-2EC2-404C-8F39-C1C0759E2CF0.png');"></div>
-    <div class="gallery__cell wide" data-src="F16541D8-C37B-407A-B51C-219AF29BB62A.png" data-caption="back cover · welcome to hell.lagains" style="background-image: url('F16541D8-C37B-407A-B51C-219AF29BB62A.png');"></div>
-    <div class="gallery__cell" data-src="C5983B52-D2D2-4679-9459-74E635C6DC60.png" data-caption="metaldata · kawaii edition" style="background-image: url('C5983B52-D2D2-4679-9459-74E635C6DC60.png');"></div>
-    <div class="gallery__cell" data-src="2DAFBE0E-39B2-4FF8-9992-0AA3CE9C7623.png" data-caption="metaldata · band logo draft" style="background-image: url('2DAFBE0E-39B2-4FF8-9992-0AA3CE9C7623.png'); background-color:#fff;"></div>
-    <div class="gallery__cell" data-src="A9C2AC0B-A0C6-471F-BDA5-1205DC56B31B.png" data-caption="metaldata · black metal version" style="background-image: url('A9C2AC0B-A0C6-471F-BDA5-1205DC56B31B.png'); background-color:#fff;"></div>
-  </div>
-</section>
-
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <img id="lightboxImg" src="" alt="full size" />
-  <div class="lightbox__caption" id="lightboxCaption"></div>
-</div>
-
-<!-- ===================================================================
-     6. PRESS
-     =================================================================== -->
-<section id="press">
-  <div class="pixel" style="color: var(--chaos-green); margin-bottom: 10px;">// 06_PRESS.QUOTES</div>
-  <h2 class="display display--lg">What people say (under duress)</h2>
-  <p style="color: rgba(244,234,255,0.7); font-family: 'VT323', monospace; font-size: 18px; margin: 0 0 24px;">
-    None of these are real. Most of these have legal advice attached.
-  </p>
-
-  <div class="press__grid">
-    <blockquote class="quote">
-      <p class="quote__text">I demand my four minutes back, and a slightly different four minutes as compensation.</p>
-      <div class="quote__by">— PITCHFORK (probably) · 4.2 / 10</div>
-      <div class="quote__star">★★★★☆</div>
-    </blockquote>
-    <blockquote class="quote">
-      <p class="quote__text">They made me reinstall my soul. I now blue-screen on Tuesdays.</p>
-      <div class="quote__by">— DAEHAN ZINE · 어쩌라고</div>
-      <div class="quote__star">★★★★★</div>
-    </blockquote>
-    <blockquote class="quote">
-      <p class="quote__text">Sounds like a printer dying inside a temple, mixed by someone who has clearly never been to either.</p>
-      <div class="quote__by">— NME (allegedly) · WITHHELD</div>
-      <div class="quote__star">★★★☆☆</div>
-    </blockquote>
-    <blockquote class="quote">
-      <p class="quote__text">Not music. Definitely not <em>not</em>-music. Possibly a war crime under the new statute.</p>
-      <div class="quote__by">— ANONYMOUS · subreddit r/letsnot</div>
-      <div class="quote__star">★★★★★</div>
-    </blockquote>
-    <blockquote class="quote">
-      <p class="quote__text">Best kazoo record of the decade. Worst record of every other category.</p>
-      <div class="quote__by">— THE WIRE (we made this up)</div>
-      <div class="quote__star">★★★★☆</div>
-    </blockquote>
-    <blockquote class="quote">
-      <p class="quote__text">My CD-ROM drive ejected mid-listen and I have not seen it since.</p>
-      <div class="quote__by">— /b/ (sincere) · 666 upvotes</div>
-      <div class="quote__star">★★★★★</div>
-    </blockquote>
-  </div>
-</section>
-
-<!-- ===================================================================
-     7. TOUR
-     =================================================================== -->
-<section id="tour">
-  <div class="pixel" style="color: var(--chaos-green); margin-bottom: 10px;">// 07_TOUR.LIVE</div>
-  <h2 class="display display--lg">Where we will (probably) be</h2>
-  <p style="color: rgba(244,234,255,0.7); font-family: 'VT323', monospace; font-size: 18px; margin: 0 0 24px;">
-    All dates subject to existential review.
-  </p>
-
-  <table class="tour" aria-label="tour dates">
-    <thead>
-      <tr><th>Date</th><th>City</th><th>Venue</th><th>Status</th></tr>
-    </thead>
-    <tbody>
-      <tr><td class="date">12 Jun 2026</td><td>Salt Lake City, UT</td><td>Kilby Court (after-hours)</td><td class="status"><span class="dot go"></span>Confirmed</td></tr>
-      <tr><td class="date">28 Jun 2026</td><td>Provo, UT</td><td>The Velour</td><td class="status"><span class="dot no"></span>Cancelled (existential)</td></tr>
-      <tr><td class="date">11 Jul 2026</td><td>Seoul, KR</td><td>Dongmyo Soju Bar (back room)</td><td class="status"><span class="dot go"></span>Confirmed</td></tr>
-      <tr><td class="date">12 Jul 2026</td><td>Seoul, KR</td><td>Daehan-ro 1-gil (street)</td><td class="status"><span class="dot meh"></span>Permit pending</td></tr>
-      <tr><td class="date">21 Jul 2026</td><td>Busan, KR</td><td>Gwangalli Underpass</td><td class="status"><span class="dot meh"></span>Maybe</td></tr>
-      <tr><td class="date">04 Aug 2026</td><td>Las Vegas, NV</td><td>Parking lot of an unspecified buffet</td><td class="status"><span class="dot meh"></span>Soft-hold</td></tr>
-      <tr><td class="date">19 Aug 2026</td><td>Cyberspace</td><td>Discord stage (server TBD)</td><td class="status"><span class="dot go"></span>Confirmed</td></tr>
-      <tr><td class="date">02 Sep 2026</td><td>The Recycle Bin</td><td>Right-click → Restore</td><td class="status"><span class="dot no"></span>Cancelled (lost)</td></tr>
-      <tr><td class="date">26 Sep 2026</td><td>Boise, ID</td><td>Neurolux</td><td class="status"><span class="dot meh"></span>Negotiating</td></tr>
-      <tr><td class="date">31 Oct 2026</td><td>Salt Lake City, UT</td><td>The Urban Lounge</td><td class="status"><span class="dot go"></span>SOLD OUT</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<!-- ===================================================================
-     8. CONTACT
-     =================================================================== -->
-<section id="contact">
-  <div class="pixel" style="color: var(--chaos-green); margin-bottom: 10px;">// 08_CONTACT.SYS</div>
-  <h2 class="display display--lg">Book us before we rebrand</h2>
-
-  <div class="contact">
-    <div class="contact__card">
-      <div class="contact__row"><strong>Booking</strong><a href="mailto:booking@nonrocker.fake">booking@nonrocker.fake</a></div>
-      <div class="contact__row"><strong>Press</strong><a href="mailto:press@nonrocker.fake">press@nonrocker.fake</a></div>
-      <div class="contact__row"><strong>Mgmt</strong><a href="mailto:management@turbolag.fake">management@turbolag.fake</a> <span class="mono" style="color: var(--chaos-amber);">(may forward to booking, may not)</span></div>
-      <div class="contact__row"><strong>PR</strong><span>still trying to find a publicist who will sign the NDA</span></div>
-      <div class="contact__row"><strong>Label</strong><span>Soju Nation / Future Delusions Entertainment</span></div>
-
-      <div class="socials">
-        <sp-action-button size="m" href="#">Bandcamp</sp-action-button>
-        <sp-action-button size="m" href="#">SoundCloud</sp-action-button>
-        <sp-action-button size="m" href="#">Instagram</sp-action-button>
-        <sp-action-button size="m" href="#">YouTube</sp-action-button>
-        <sp-action-button size="m" href="#">TikTok (under review)</sp-action-button>
-        <sp-action-button size="m" href="#">Discord</sp-action-button>
-      </div>
-    </div>
-
-    <aside class="contact__card" style="background: rgba(57,255,20,0.04); border-color: var(--chaos-green);">
-      <div class="pixel" style="color: var(--chaos-pink);">// SUGGEST_A_NAME.TXT</div>
-      <p style="font-family: 'VT323', monospace; font-size: 18px; color: #fff; margin: 12px 0;">
-        The rebrand to <strong style="color: var(--chaos-green); font-family: 'Bungee', sans-serif;">Turbolag</strong>
-        is not final. The bassist has not signed off. The drummer claims they were not consulted.
-      </p>
-      <p style="font-family: 'VT323', monospace; font-size: 18px; color: #fff; margin: 12px 0;">
-        We are taking suggestions. Most have been rejected. The current frontrunner is "Turbolag." The
-        runner-up is "Turbo Lag." The third place is genuinely just our previous name written backwards.
-      </p>
-      <sp-button variant="accent" size="l" href="mailto:names@nonrocker.fake?subject=Better%20than%20Turbolag">
-        Suggest a name
-      </sp-button>
-    </aside>
-  </div>
-</section>
-
-<footer>
-  <div class="small">© 2024 NONROCKER · ALL WRONGS RESERVED · MADE IN CYBERSPACE</div>
-  <div style="margin-top: 10px;">"No BPM No God" · NRK-666 · Compact Dick Digital Audio</div>
-  <div style="margin-top: 10px; color: rgba(244,234,255,0.35);">This site is a press kit for a band that does not legally exist.</div>
+<footer class="base" id="base" data-floor="B" data-name="The basement" aria-label="Basement">
+  <img src="art/couch.webp" alt="The bot asleep on a couch under a purple blanket, among mugs and pizza boxes" loading="lazy">
+  <div class="end"><h2>Asleep, again.</h2><p id="mumble" role="status">The roof, the floors, the party: the bot dreamed all of it.</p>
+    <button type="button" id="poke">Wake it</button><button type="button" class="up" id="again">Dream it again</button><button type="button" class="up" data-to="roof">Back to the roof</button></div>
 </footer>
 
-</sp-theme>
-
 <script>
-  // Lightbox
-  document.querySelectorAll('.gallery__cell').forEach(cell => {
-    cell.addEventListener('click', () => {
-      const src = cell.getAttribute('data-src');
-      const caption = cell.getAttribute('data-caption') || '';
-      document.getElementById('lightboxImg').src = src;
-      document.getElementById('lightboxCaption').textContent = caption;
-      document.getElementById('lightbox').classList.add('open');
-    });
+{
+  const $ = (s, r = document) => r.querySelector(s), floors = [...document.querySelectorAll('[data-floor]')], lift = $('.lift'), doors = $('.doors'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ac;
+  const tone = (f0, f1, d, type, v, at = 0) => { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0008, t + d); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d); };
+  const ding = () => { tone(1318, 1310, .7, 'sine', .16); tone(1046, 1040, .9, 'sine', .13, .16); }, growl = () => { tone(150, 62, .4, 'sawtooth', .2); tone(210, 45, .16, 'sawtooth', .16); }, glass = () => { for (let i = 0; i < 5; i++) tone(900 + i * 310, 880 + i * 305, .5, 'triangle', .05, i * .05); };
+
+  const name = f => f.dataset.name, stops = {}, display = $('.lift output');
+  for (const f of floors) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'stop'; b.innerHTML = `<span>${f.dataset.floor}</span>`; b.dataset.to = f.id; b.dataset.name = name(f);
+    b.setAttribute('aria-label', /^\d$/.test(f.dataset.floor) ? `Floor ${f.dataset.floor}, ${name(f)}` : name(f)); lift.append(b); stops[f.id] = b;
+  }
+  lift.append(display); if (innerWidth <= 820) lift.prepend(display);
+  let at = -1, riding = false;
+  const here = i => { if (i === at) return; at = i; floors.forEach((f, k) => stops[f.id].setAttribute('aria-current', k === i)); display.textContent = name(floors[i]); };
+  const look = () => { if (riding) return; let i = 0; floors.forEach((f, k) => { if (f.getBoundingClientRect().top <= innerHeight * .5) i = k; }); here(i); };
+  let soon = 0; const later = () => { cancelAnimationFrame(soon); soon = requestAnimationFrame(look); };
+  addEventListener('scroll', later, { passive: true }); addEventListener('resize', () => { if (innerWidth <= 820) lift.prepend(display); else lift.append(display); later(); }); look();
+
+  const wait = ms => new Promise(r => setTimeout(r, ms)), calls = [], sign = $('.sign b'), room = $('.sign small');
+  const jump = f => { const root = document.documentElement, was = root.style.scrollBehavior; root.style.scrollBehavior = 'auto'; scrollTo(0, Math.round(f.getBoundingClientRect().top + scrollY)); root.style.scrollBehavior = was; };
+  function call(id) {
+    const i = floors.findIndex(f => f.id === id); if (i < 0) return;
+    stops[id].classList.add('called'); tone(520, 500, .06, 'square', .05);
+    if (!calls.includes(i) && calls.length < 3) calls.push(i);
+    if (!riding) ride();
+  }
+  async function ride() {
+    riding = true;
+    while (calls.length) {
+      const to = calls.shift(), f = floors[to], b = stops[f.id];
+      if (calm) { jump(f); here(to); ding(); b.classList.remove('called'); continue; }
+      if (to === at && Math.abs(f.getBoundingClientRect().top) < 4) { ding(); await wait(160); b.classList.remove('called'); continue; }      // already there: the bell, and that is all
+      sign.textContent = floors[at].dataset.floor; room.textContent = name(floors[at]);
+      doors.classList.add('shut'); tone(90, 60, .3, 'square', .06); await wait(360);
+      const way = Math.sign(to - at), step = Math.min(150, 520 / Math.max(1, Math.abs(to - at)));
+      while (at !== to) { await wait(step); here(at + way); sign.textContent = floors[at].dataset.floor; room.textContent = name(floors[at]); tone(240, 230, .04, 'square', .05); }
+      jump(f); await wait(170); ding(); b.classList.remove('called');
+      doors.classList.remove('shut'); await wait(calls.length ? 620 : 360);
+    }
+    riding = false; look();
+  }
+  document.addEventListener('click', e => { const b = e.target.closest('[data-to]'); if (b) call(b.dataset.to); });
+
+  for (let i = 0; i < 26; i++) { const p = document.createElement('i'); p.className = 'paper'; p.style.cssText = `--x:${Math.random() * 100}%;--c:${['#ff00cc', '#00f0ff', '#39ff14', '#ffb800', '#fff'][i % 5]};--t:${7 + Math.random() * 8}s;--d:-${Math.random() * 14}s;--s:${Math.random() * 160 - 80}px`; $('.roof').insertBefore(p, $('.board')); }
+  const LINES = {
+    ball: ['LOGO 245.', 'A KAZOO. NEVER A TRUMPET.', 'YOUR NEXT FAVORITE BAND HAS NO NAME.', 'SOMEONE ASLEEP. STILL.', 'THE DRUMMER IS... THE BALL IS CLOUDY.', 'A GOOSE. DO NOT NEGOTIATE.', 'IT GOES PAST TEN.', 'YOU WILL TAKE THE LIFT.', 'REPLY HAZY. ASK LOUDER.', 'TEETH.'],
+    roadie: ['MIND THE CABLES.', 'I CARRIED ALL OF THIS UP HERE.', 'THE LIFT WAS BROKEN AT THE TIME.', 'CHECK ONE. CHECK ONE.'],
+    pedal: ['CHOMP.', 'IT ATE THE LAST LOGO.', 'IT IS BOTH WET AND DRY.', 'DO NOT STOMP. ASK FIRST.'],
+    clive: ['THIS PARTY NEEDS A FORM.', 'G.', 'STILL G.'],
+    matt: ['ONE MORE SOLO.', 'IT WAS IN TUNE WHEN I BOUGHT IT.'],
+    haven: ['COUNT ME IN.', 'NO COMMENT.', 'TWO, THREE, FOUR.'],
+    mallory: ['I PREPARED A FEW WORDS. PAGE ONE OF NINETY.', 'SMILE. THIS IS ON THE RECORD.'],
+  }, next = {}, bubble = $('#bubble');
+  let hide;
+  $('.crowd').addEventListener('click', e => {
+    const b = e.target.closest('[data-say]'); if (!b) return;
+    const k = b.dataset.say, n = next[k] = ((next[k] ?? -1) + 1) % LINES[k].length;
+    bubble.textContent = LINES[k][n]; bubble.classList.add('on'); clearTimeout(hide); hide = setTimeout(() => bubble.classList.remove('on'), 1400 + LINES[k][n].length * 70);
+    b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
+    ({ ball: glass, pedal: growl, roadie: () => tone(620, 780, .12, 'square', .06), clive: () => tone(98, 97, .5, 'sawtooth', .13), haven: () => { tone(200, 120, .1, 'square', .1); tone(130, 38, .22, 'sine', .3, .12); } }[k] || (() => tone(440, 660, .18, 'triangle', .1)))();
   });
-  function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
-  }
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
-
-  // Kazoo "player" — a single sine-wave honk via Web Audio, no asset needed
-  function kazoo() {
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = 'sawtooth';
-      o.frequency.value = 220 + Math.random() * 220;
-      o.connect(g); g.connect(ctx.destination);
-      g.gain.setValueAtTime(0.0001, ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.2, ctx.currentTime + 0.04);
-      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.6);
-      o.start();
-      o.stop(ctx.currentTime + 0.65);
-      o.onended = () => ctx.close();
-    } catch (err) { /* silent; this is a press kit, not a daw */ }
-  }
+  $('#again').addEventListener('click', () => { if (parent !== window) parent.postMessage('dream again', '*'); else location.href = document.documentElement.dataset.again || 'play.html?i=20&move'; });
+  const MUMBLE = ['Zzz.', 'Five more minutes.', 'The drummer is... zzz.', 'It turned over. You are still in the dream.', 'Exit code 0. Zzz.', 'Do not wake it. It has a website to finish.'];
+  let m = 0;
+  $('#poke').addEventListener('click', () => { $('#mumble').textContent = MUMBLE[m++ % MUMBLE.length]; tone(86, 62, .8, 'sawtooth', .07); });
+}
 </script>
-
 </body>
 </html>
